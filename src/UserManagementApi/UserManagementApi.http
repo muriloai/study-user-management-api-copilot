@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:5000
+@token = dev-secret-token-custom
+
+### Health check (no auth required)
+GET {{baseUrl}}/health
+
+### Unauthorized request (expected 401)
+GET {{baseUrl}}/api/users
+
+### List all users
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+
+### Search users
+GET {{baseUrl}}/api/users?search=alice
+Authorization: Bearer {{token}}
+
+### Get user by ID
+GET {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+
+### Create a new user
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Marina",
+  "lastName": "Alves",
+  "email": "marina@techhive.local",
+  "role": "Developer",
+  "isActive": true
+}
+
+### Update user
+PUT {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "email": "alice@techhive.local",
+  "role": "Admin",
+  "isActive": true
+}
+
+### Delete user
+DELETE {{baseUrl}}/api/users/3
+Authorization: Bearer {{token}}
